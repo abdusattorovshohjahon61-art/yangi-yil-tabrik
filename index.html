@@ -6,16 +6,16 @@
 <meta name="claude:search" content="O'zbekcha yangi yil tabrigi. Bordo qog'ozli, mum muhrli konvert bosilganda to'rt tomonga ochiladi, chiroqlari yonadigan realistik archa va Happy New Year yozuvi chiqadi. 5 soniyadan keyin oltin hoshiyali, baxmal lentali tilak qog'ozi keladi. New Year greeting card, animated envelope, e-card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" as="image" href="archa.webp">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Marck+Script&family=Pinyon+Script&display=swap">
 <style>
 /* --kw: xat eni, balandlikka ham qarab tanlanadi */
-:root{--kw:min(100vw,600px,max(340px,78svh));--tun:#1d0408;--gul:#f3cfc0;--matn:#f3e2d9;--mis:linear-gradient(100deg,#d99c88,#fbe3d6 32%,#d7947f 58%,#f8d8c9 82%,#cf8c78);
+:root{--xat:"Pinyon Script",cursive;--kw:min(100vw,600px,max(340px,78svh));--tun:#1d0408;--gul:#f3cfc0;--matn:#f3e2d9;--mis:linear-gradient(100deg,#d99c88,#fbe3d6 32%,#d7947f 58%,#f8d8c9 82%,#cf8c78);
 --qogoz:#f6ecdd;--zar:#8a6220;--yashil:#26372a;
 --dona:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .07' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--tun)}
 body{margin:0;height:100svh;overflow:hidden;background:var(--tun);color:var(--matn);font:19px/1.45 Forum,Georgia,serif;color-scheme:dark}
-h1,h2{font-family:"Pinyon Script",cursive;font-weight:400;margin:0;line-height:1.02}
+h1,h2{font-family:var(--xat);font-weight:400;margin:0;line-height:1.02}
 .mis{background:var(--mis);-webkit-background-clip:text;background-clip:text;color:transparent;padding-inline:.18em}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gul);outline-offset:3px}
@@ -36,6 +36,16 @@ button{font:inherit;cursor:pointer}
 .och #muhr{transform:translateY(46vh) rotate(38deg) scale(.8);opacity:0;animation:none}
 #maslahat{position:absolute;left:0;right:0;bottom:max(30px,4vh);font-size:20px;text-align:center;transition:opacity .35s;filter:drop-shadow(0 1px 1px #000a) drop-shadow(0 0 9px #2a060c) drop-shadow(0 0 16px #2a060c)}
 .och #maslahat,.och #jilo{opacity:0}
+
+#til{position:fixed;z-index:12;top:max(18px,2.5vh);left:0;right:0;display:none;justify-content:center;gap:4px;transition:opacity .35s}
+.yopiq #til{display:flex}.ochilmoqda #til{opacity:0;pointer-events:none}
+#til button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--matn);font-size:19px;text-shadow:0 1px 2px #000,0 0 10px #2a060c,0 0 16px #2a060c}
+#til [aria-pressed=true]{color:#ffd9c4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+/* Pinyon Script'da kirill harflari yo'q */
+html:lang(ru){--xat:"Marck Script",cursive}
+html:lang(ru) #karta h2{font-size:calc(var(--kw)*.092*var(--k,1))}
+html:lang(ru) .imzo span{font-size:calc(var(--kw)*.066*var(--k,1))}
+html:lang(ru) #guruh h1{font-size:clamp(40px,10.6vw,72px)}
 
 /* 2. Archa */
 #sahna{position:fixed;inset:0;overflow:hidden;background:#35090f;transition:scale 1.9s cubic-bezier(.3,0,.2,1) .7s}
@@ -68,8 +78,9 @@ button{font:inherit;cursor:pointer}
 .bezak::before,.bezak::after{content:"";flex:1;height:1px;background:currentColor}
 .bezak svg{width:20px;height:20px}
 #karta h2{font-size:calc(var(--kw)*.118*var(--k,1));color:var(--zar)}
+.imzo b{font-weight:400}
 #soz .imzo{padding-top:calc(18px*var(--k,1))}
-.imzo span{display:block;font:calc(var(--kw)*.074*var(--k,1))/1.08 "Pinyon Script",cursive;color:var(--zar);padding-top:4px}
+.imzo span{display:block;font:calc(var(--kw)*.074*var(--k,1))/1.08 var(--xat);color:var(--zar);padding-top:4px}
 #sanoq{font-variant-numeric:tabular-nums}
 #musiqa{position:fixed;right:26px;top:26px;width:46px;height:46px;border:1px solid #d7947f99;border-radius:50%;background:#2a060cd9;color:var(--gul);z-index:4;padding:11px}
 @media(max-width:999px){.keldi #musiqa{right:calc(50vw - var(--kw)/2 + 26px)}}
@@ -93,15 +104,21 @@ button{font:inherit;cursor:pointer}
   <canvas class="qop c"></canvas><canvas class="qop o"></canvas><canvas class="qop p"></canvas><canvas class="qop t"></canvas>
   <span id="jilo"></span>
   <canvas id="muhr" width="440" height="440"></canvas>
-  <span id="maslahat">Ochish uchun bosing</span>
+  <span id="maslahat" data-m="och">Ochish uchun bosing</span>
 </button>
+
+<nav id="til" aria-label="Til / Язык / Language">
+  <button type="button" lang="uz" data-til="uz">O‘zbekcha</button>
+  <button type="button" lang="ru" data-til="ru">Русский</button>
+  <button type="button" lang="en" data-til="en">English</button>
+</nav>
 
 <main id="ichi" inert>
   <section id="sahna">
     <canvas id="zamin" aria-hidden="true"></canvas>
     <div id="guruh">
       <div id="archa"><img src="archa.webp" alt="Bezatilgan yangi yil archasi" width="900" height="1465"><canvas aria-hidden="true"></canvas></div>
-      <h1 lang="en"><span class="mis">Happy New Year!</span></h1>
+      <h1><span class="mis" data-m="archa">Happy New Year!</span></h1>
     </div>
   </section>
 
@@ -111,12 +128,12 @@ button{font:inherit;cursor:pointer}
       <canvas id="shox" aria-hidden="true"></canvas>
       <button id="zang" type="button" aria-label="Qo‘ng‘iroqchalarni jiringlatish"><canvas></canvas></button>
       <div id="soz">
-        <h2>Yangi yilingiz muborak bo‘lsin!</h2>
+        <h2 data-m="bosh">Yangi yilingiz muborak bo‘lsin!</h2>
         <div class="bezak"><svg viewBox="-10 -10 20 20" aria-hidden="true"></svg></div>
-        <p>Kirib kelayotgan 2027-yil xonadoningizga tinchlik, dasturxoningizga baraka olib kelsin. Boshlagan ishlaringiz oxiriga yetsin, yaqinlaringiz doim yoningizda bo‘lsin.</p>
-        <p class="imzo">Hurmat bilan,<span>Abdusattorov Shohjahon</span></p>
+        <p data-m="tilak">Kirib kelayotgan 2027-yil xonadoningizga tinchlik, dasturxoningizga baraka olib kelsin. Boshlagan ishlaringiz oxiriga yetsin, yaqinlaringiz doim yoningizda bo‘lsin.</p>
+        <p class="imzo"><b data-m="hurmat">Hurmat bilan,</b><span data-m="ism">Abdusattorov Shohjahon</span></p>
         <div class="bezak"><svg viewBox="-10 -10 20 20" aria-hidden="true"></svg></div>
-        <p>1-yanvar, 2027</p>
+        <p data-m="kun1">1-yanvar, 2027</p>
         <p id="sanoq"></p>
       </div>
     </article>
@@ -362,35 +379,39 @@ function zangChiz(){
 urug=7;lentaChiz();shoxChiz();zangChiz();lentaChizish=()=>{urug=7;lentaChiz()};
 }
 
+/* ---------- Tillar: havola oxiriga #ru yoki #en qo'shilsa, tabrik o'sha tilda ochiladi ---------- */
+const MATN={
+uz:{och:'Ochish uchun bosing',ochA:'Taklifnomani ochish',archa:'Happy New Year!',bosh:'Yangi yilingiz muborak bo‘lsin!',tilak:'Kirib kelayotgan 2027-yil xonadoningizga tinchlik, dasturxoningizga baraka olib kelsin. Boshlagan ishlaringiz oxiriga yetsin, yaqinlaringiz doim yoningizda bo‘lsin.',hurmat:'Hurmat bilan,',ism:'Abdusattorov Shohjahon',kun1:'1-yanvar, 2027',kun:n=>n+' kun ',qoldi:v=>v+' qoldi',keldi:'Yangi yil kirib keldi',sarlavha:'Yangi yil taklifnomasi',rasm:'Bezatilgan yangi yil archasi',xat:'Tilak qog‘ozi',zang:'Qo‘ng‘iroqchalarni jiringlatish',musiqa:'Musiqa'},
+ru:{och:'Нажмите, чтобы открыть',ochA:'Открыть приглашение',archa:'С Новым годом!',bosh:'Поздравляю с\u00a0Новым годом!',tilak:'Пусть 2027 год принесёт в ваш дом мир и достаток. Пусть всё начатое получится, а близкие всегда будут рядом.',hurmat:'С уважением,',ism:'Абдусатторов Шохжахон',kun1:'1 января 2027',kun:n=>n+' дн. ',qoldi:v=>'Осталось '+v,keldi:'Новый год наступил',sarlavha:'Новогоднее поздравление',rasm:'Наряженная новогодняя ёлка',xat:'Поздравление',zang:'Позвенеть бубенцами',musiqa:'Музыка'},
+en:{och:'Tap to open',ochA:'Open the invitation',archa:'Happy New Year!',bosh:'Wishing you a happy New Year!',tilak:'May 2027 bring peace to your home and plenty to your table. May everything you have started work out, and may the people you love always be near.',hurmat:'With respect,',ism:'Abdusattorov Shohjahon',kun1:'January 1, 2027',kun:n=>n+'d ',qoldi:v=>v+' to go',keldi:'The New Year is here',sarlavha:'New Year greeting',rasm:'Decorated New Year tree',xat:'Greeting letter',zang:'Ring the bells',musiqa:'Music'}};
+let soz=MATN.uz,tayyor=false;
+function tilla(t){
+  if(!MATN[t])t='uz';soz=MATN[t];document.documentElement.lang=t;document.title=soz.sarlavha;
+  for(const e of document.querySelectorAll('[data-m]'))e.textContent=soz[e.dataset.m];
+  $('muqova').setAttribute('aria-label',soz.ochA);$('tilak').setAttribute('aria-label',soz.xat);$('zang').setAttribute('aria-label',soz.zang);$('musiqa').setAttribute('aria-label',soz.musiqa);document.querySelector('#archa img').alt=soz.rasm;
+  for(const b of document.querySelectorAll('#til button'))b.setAttribute('aria-pressed',b.dataset.til===t);
+}
+function tilTanla(t){tilla(t);sana();if(tayyor){sigdir();document.fonts?.ready.then(sigdir)}}
+tilla(location.hash.slice(1));
+addEventListener('hashchange',()=>tilTanla(location.hash.slice(1)));
+for(const b of document.querySelectorAll('#til button'))b.addEventListener('click',()=>{tilTanla(b.dataset.til);try{history.replaceState(null,'','#'+b.dataset.til)}catch{}});
+
 /* ---------- Sanoq ---------- */
 const YIL=new Date(2027,0,1).getTime();let kutdi=Date.now()<YIL;
 function sana(){
   const q=YIL-Date.now();
-  if(q<=0){$('sanoq').textContent='Yangi yil kirib keldi';if(kutdi){kutdi=false;if(ochiq)jiring()}return}
+  if(q<=0){$('sanoq').textContent=soz.keldi;if(kutdi){kutdi=false;if(ochiq)jiring()}return}
   const s=Math.floor(q/1000),kun=s/86400|0,ik=n=>String(n).padStart(2,'0');
-  $('sanoq').textContent=(kun?kun+' kun ':'')+ik((s/3600|0)%24)+':'+ik((s/60|0)%60)+':'+ik(s%60)+' qoldi';
+  $('sanoq').textContent=soz.qoldi((kun?soz.kun(kun):'')+ik((s/3600|0)%24)+':'+ik((s/60|0)%60)+':'+ik(s%60));
 }
 let ochiq=false;sana();setInterval(sana,1000);
 
-/* ---------- Musiqa: Jingle Bells (1857), qo'ng'iroqcha ovozida ---------- */
-let ac=null,chaladi=false,taymer=0;
-const KUY='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4'.split(' ').map(n=>[{C:523.25,D:587.33,E:659.25,F:698.46,G:783.99}[n[0]],+n.slice(1)]);
-function chal(){
-  let t=ac.currentTime+.1;const z=.34;
-  for(const [f,d] of KUY){
-    for(const [k,v] of [[1,.09],[2,.04],[4.02,.012]]){
-      const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*k;o.connect(g).connect(ac.destination);
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.start(t);o.stop(t+1.15);
-    }
-    t+=d*z;
-  }
-  taymer=setTimeout(chal,(t-ac.currentTime+1.2)*1000);
-}
-function musiqa(yoq){
-  if(yoq===chaladi)return;
-  try{if(yoq){ac=new (window.AudioContext||webkitAudioContext)();ac.resume().catch(()=>{});chal()}else{clearTimeout(taymer);ac.close()}}catch{return}
-  chaladi=yoq;$('musiqa').setAttribute('aria-pressed',yoq);
-}
+/* ---------- Musiqa: Auld Lang Syne (shotland xalq kuyi), shu sayt uchun yaratilgan ijro ---------- */
+const kuy=new Audio('kuy.mp3');kuy.loop=true;kuy.preload='auto';kuy.volume=.8;
+let chaladi=false;
+const belgi=()=>{chaladi=!kuy.paused;$('musiqa').setAttribute('aria-pressed',chaladi)};
+kuy.addEventListener('play',belgi);kuy.addEventListener('pause',belgi);
+function musiqa(yoq){if(yoq)kuy.play().catch(belgi);else kuy.pause()}
 $('musiqa').addEventListener('click',()=>musiqa(!chaladi));
 let ja=null;
 function jiring(){
@@ -416,7 +437,6 @@ let kechik=0;
 addEventListener('resize',()=>{clearTimeout(kechik);kechik=setTimeout(()=>{if(!tayyor||!innerWidth||!innerHeight)return;if(innerWidth!==W||Math.abs(innerHeight-H)>120){olcham();if(!ochiq)konvertChiz();zaminChiz()}sigdir();if(sokin)requestAnimationFrame(kadr)},150)});
 
 // Oyna hali o'lchamsiz bo'lsa (fonda ochilgan sahifa), chizish kutib turadi
-let tayyor=false;
 function boshla(){
   if(tayyor||!innerWidth||!innerHeight)return;tayyor=true;
   olcham();konvertChiz();muhrChiz();zaminChiz();sigdir();
