@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Marck+Script&family=Pinyon+Script&display=swap">
 <style>
 /* --kw: xat eni, balandlikka ham qarab tanlanadi */
-:root{--pl:clamp(56px,9svh,76px);--xat:"Pinyon Script",cursive;--kw:min(100vw,600px,max(340px,78svh));--tun:#1d0408;--gul:#f3cfc0;--matn:#f3e2d9;--mis:linear-gradient(100deg,#d99c88,#fbe3d6 32%,#d7947f 58%,#f8d8c9 82%,#cf8c78);
+:root{--pl:113px;--xat:"Pinyon Script",cursive;--kw:min(100vw,600px,max(340px,78svh));--tun:#1d0408;--gul:#f3cfc0;--matn:#f3e2d9;--mis:linear-gradient(100deg,#d99c88,#fbe3d6 32%,#d7947f 58%,#f8d8c9 82%,#cf8c78);
 --qogoz:#f6ecdd;--zar:#8a6220;--yashil:#26372a;
 --dona:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .07' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
@@ -53,7 +53,7 @@ html:lang(ru) #guruh h1{font-size:clamp(40px,10.6vw,72px)}
 .yopiq #sahna{scale:.93}.yopiq.ochilmoqda #sahna{scale:1}
 #zamin{position:absolute;inset:0;width:100%;height:100%}
 #guruh{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,28px);padding-bottom:calc(var(--pl) + 24px);transition:transform 2.4s cubic-bezier(.5,0,.15,1),scale 2.4s cubic-bezier(.5,0,.15,1),opacity 1.4s ease}
-#archa{position:relative;width:min(82vw,41svh);aspect-ratio:900/1465}
+#archa{position:relative;width:min(82vw,calc((100svh - 236px)*.6));aspect-ratio:900/1465}
 #archa::before{content:"";position:absolute;inset:-14% -34%;background:radial-gradient(closest-side,#ffb36b3d,#ff9a5c14 55%,transparent);opacity:0;transition:opacity 2.6s .3s}
 #archa img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.2) saturate(.6) drop-shadow(0 12px 14px #0009);transition:filter 2s cubic-bezier(.4,0,.3,1)}
 #archa canvas{position:absolute;left:-12%;top:-8%;width:124%;height:116%;mix-blend-mode:screen}
@@ -94,36 +94,28 @@ html:lang(ru) #guruh h1{font-size:clamp(40px,10.6vw,72px)}
 #soz .imzo{padding-top:calc(18px*var(--k,1))}
 .imzo span{display:block;font:calc(var(--kw)*.074*var(--k,1))/1.08 var(--xat);color:var(--zar);padding-top:4px}
 #sanoq{font-variant-numeric:tabular-nums}
-#abba{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:4px;padding:0 6px;border:0;background:none;color:#8a1526;font-size:calc(18px*var(--k,1));white-space:nowrap}
-#abba svg{width:.72em;height:.72em;flex:none}
-#abba span{border-bottom:1px solid #8a152666}
-#abba:hover span{border-color:currentColor}
-/* ABBA klipi: YouTube'dagi rasmiy pleyer */
-#klip{width:min(94vw,760px);max-width:none;padding:0;border:0;background:none;color:var(--matn);text-align:center;overflow:visible}
-#klip::backdrop{background:#1d0408e0}
-#klip[open]{animation:kel .7s cubic-bezier(.16,.8,.24,1)}
-@keyframes kel{from{opacity:0;transform:translateY(18px)}}
-#ekran{aspect-ratio:16/9;min-height:200px;width:100%;background:#000;box-shadow:0 0 0 1px #d7947f66,0 18px 50px #000a}
-#ekran iframe{width:100%;height:100%;border:0;display:block}
-#yop{min-height:48px;margin-top:12px;padding:0 24px;border:1px solid #d7947f99;border-radius:24px;background:#2a060c;color:var(--gul);font-size:19px}
-/* Plastinka: yaltirash joyida turadi, faqat o'rtasidagi yorliq aylanadi */
-#musiqa{position:fixed;left:50vw;bottom:30px;width:var(--pl);height:var(--pl);margin-left:calc(var(--pl)/-2);padding:0;border:0;border-radius:50%;z-index:4;opacity:0;-webkit-tap-highlight-color:transparent;
+/* Pastdagi qator: aylanuvchi plastinka va ABBA'ning rasmiy YouTube klipi */
+#pleyer{position:fixed;left:50vw;bottom:28px;width:274px;margin-left:-137px;height:113px;display:flex;align-items:center;gap:10px;z-index:4;opacity:0;transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.5,0,.15,1)}
+.yoq #pleyer{opacity:1}
+#klip{width:200px;height:113px;flex:none;background:#000;box-shadow:0 0 0 1px #a87b32,0 5px 12px #0007}
+#klip iframe{width:100%;height:100%;border:0;display:block}
+/* Yaltirash joyida turadi, faqat plastinka o'rtasidagi yorliq aylanadi */
+#musiqa{position:relative;flex:none;width:64px;height:64px;padding:0;border:0;border-radius:50%;-webkit-tap-highlight-color:transparent;
 background:conic-gradient(from 18deg,#fff0 0 5%,#ffe9c23d 11%,#fff0 18% 50%,#ffe9c233 60%,#fff0 68%),repeating-radial-gradient(circle,#0c0b0b 0 1px,#232020 1.6px 2.2px);box-shadow:0 0 0 1px #000,0 5px 12px #0008,inset 0 0 0 1.5px #3a3535;
-transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.5,0,.15,1),scale .3s}
-.yoq #musiqa{opacity:1}
+transition:scale .3s}
 #musiqa:active{scale:.94}
 #musiqa svg{position:absolute;inset:29%;width:42%;height:42%;display:block;animation:aylan 5s linear infinite paused}
 #musiqa[aria-pressed=true] svg{animation-play-state:running}
 #musiqa[aria-pressed=true] .toxta,#musiqa[aria-pressed=false] .yozuv{display:none}
 #musiqa[aria-pressed=false] svg{animation:none}
 @keyframes aylan{to{transform:rotate(360deg)}}
-@media(max-width:999px){.keldi #musiqa{transform:translateX(calc(var(--kw)*.165))}.keldi #guruh{scale:.95}}
+@media(max-width:999px){.keldi #pleyer{transform:translateX(calc(var(--kw)*.43 - 137px))}.keldi #guruh{scale:.95}}
 #chang{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.yopiq #chang{z-index:11}
 /* Keng ekranda archa va qog'oz yonma-yon turadi */
 @media(min-width:1000px){
   #guruh h1{font-size:min(5.4vw,84px)}
   html:lang(uz) #guruh h1{font-size:min(4.8vw,72px)}
-  .keldi #guruh,.keldi #musiqa{transform:translateX(-25vw)}
+  .keldi #guruh,.keldi #pleyer{transform:translateX(-25vw)}
   :root{--kw:min(48vw,560px,max(340px,78svh))}
   #karta{margin-right:5vw}
   #soz{padding-bottom:calc(40px*var(--k,1))}
@@ -159,7 +151,7 @@ transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.5,0,.15,1),scale .3s}
     <article id="karta">
       <canvas id="lenta" aria-hidden="true"></canvas>
       <canvas id="shox" aria-hidden="true"></canvas>
-      <button id="zang" type="button" aria-label="Qo‘ng‘iroqchalarni jiringlatish"><canvas></canvas></button>
+      <button id="zang" type="button" aria-label="Qo‘ng‘iroqchalarni tebratish"><canvas></canvas></button>
       <div id="soz">
         <h2 data-m="bosh">Yangi yilingiz muborak bo‘lsin!</h2>
         <div class="bezak"><svg viewBox="-10 -10 20 20" aria-hidden="true"></svg></div>
@@ -168,16 +160,14 @@ transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.5,0,.15,1),scale .3s}
         <div class="bezak"><svg viewBox="-10 -10 20 20" aria-hidden="true"></svg></div>
         <p data-m="kun1">2027-yil 1-yanvar</p>
         <p id="sanoq"></p>
-        <button id="abba" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17z" fill="currentColor"/></svg><span lang="en">ABBA – Happy New Year</span></button>
       </div>
     </article>
   </section>
-  <button id="musiqa" type="button" aria-pressed="false" aria-label="Musiqa"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="20" fill="#e6cfa3"/><circle r="18.6" fill="none" stroke="#a87b32" stroke-width=".7"/><g class="yozuv" stroke="#8a6220" stroke-width="1.3" stroke-linecap="round"><path d="M-8-10H8M-5-6.6H5M-10 8H-3M-10 11H-5M4 8H10"/></g><circle class="yozuv" r="2" fill="#1a1414"/><path class="toxta" d="M-5-8.5 9 0-5 8.5z" fill="#5c1019"/></svg></button>
+  <div id="pleyer">
+    <button id="musiqa" type="button" aria-pressed="false" aria-label="Musiqa"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="20" fill="#e6cfa3"/><circle r="18.6" fill="none" stroke="#a87b32" stroke-width=".7"/><g class="yozuv" stroke="#8a6220" stroke-width="1.3" stroke-linecap="round"><path d="M-8-10H8M-5-6.6H5M-10 8H-3M-10 11H-5M4 8H10"/></g><circle class="yozuv" r="2" fill="#1a1414"/><path class="toxta" d="M-5-8.5 9 0-5 8.5z" fill="#5c1019"/></svg></button>
+    <div id="klip"><div id="yt"></div></div>
+  </div>
 </main>
-<dialog id="klip" aria-label="ABBA – Happy New Year">
-  <div id="ekran"></div>
-  <button id="yop" type="button" data-m="yop">Yopish</button>
-</dialog>
 <canvas id="chang" aria-hidden="true"></canvas>
 
 <script>
@@ -419,9 +409,9 @@ urug=7;lentaChiz();shoxChiz();zangChiz();lentaChizish=()=>{urug=7;lentaChiz()};
 
 /* ---------- Tillar: havola oxiriga #ru yoki #en qo'shilsa, tabrik o'sha tilda ochiladi ---------- */
 const MATN={
-uz:{och:'Ochish uchun bosing',ochA:'Tabriknomani ochish',archa:'Yangi yilingiz bilan!',bosh:'Yangi yilingiz muborak bo‘lsin!',tilak:'Kirib kelayotgan 2027-yil xonadoningizga tinchlik, dasturxoningizga baraka olib kelsin. Boshlagan ishlaringiz oxiriga yetsin, yaqinlaringiz doim yoningizda bo‘lsin.',hurmat:'Hurmat bilan,',ism:'Abdusattorov Shohjahon',kun1:'2027-yil 1-yanvar',kun:n=>n+' kun ',qoldi:v=>v+' qoldi',keldi:'Yangi yil kirib keldi!',sarlavha:'Yangi yil tabriknomasi',rasm:'Bezatilgan yangi yil archasi',xat:'Tilak qog‘ozi',zang:'Qo‘ng‘iroqchalarni jiringlatish',musiqa:'Musiqa',yop:'Yopish'},
-ru:{och:'Нажмите, чтобы открыть',ochA:'Открыть поздравление',archa:'С Новым годом!',bosh:'Поздравляю с\u00a0Новым годом!',tilak:'Пусть 2027 год принесёт в ваш дом мир и достаток. Пусть всё начатое получится, а близкие всегда будут рядом.',hurmat:'С уважением,',ism:'Абдусатторов Шохжахон',kun1:'1 января 2027 года',kun:n=>n+' дн. ',qoldi:v=>'Осталось '+v,keldi:'Новый год наступил!',sarlavha:'Новогоднее поздравление',rasm:'Наряженная новогодняя ёлка',xat:'Поздравление',zang:'Позвенеть бубенцами',musiqa:'Музыка',yop:'Закрыть'},
-en:{och:'Tap to open',ochA:'Open the greeting',archa:'Happy New Year!',bosh:'Wishing you a happy New Year!',tilak:'May 2027 bring peace to your home and plenty to your table. May everything you have started work out, and may the people you love always be near.',hurmat:'Warm regards,',ism:'Abdusattorov Shohjahon',kun1:'January 1, 2027',kun:n=>n+'d ',qoldi:v=>v+' to go',keldi:'The New Year is here!',sarlavha:'New Year greeting',rasm:'Decorated New Year tree',xat:'Greeting letter',zang:'Ring the bells',musiqa:'Music',yop:'Close'}};
+uz:{och:'Ochish uchun bosing',ochA:'Tabriknomani ochish',archa:'Yangi yilingiz bilan!',bosh:'Yangi yilingiz muborak bo‘lsin!',tilak:'Kirib kelayotgan 2027-yil xonadoningizga tinchlik, dasturxoningizga baraka olib kelsin. Boshlagan ishlaringiz oxiriga yetsin, yaqinlaringiz doim yoningizda bo‘lsin.',hurmat:'Hurmat bilan,',ism:'Abdusattorov Shohjahon',kun1:'2027-yil 1-yanvar',kun:n=>n+' kun ',qoldi:v=>v+' qoldi',keldi:'Yangi yil kirib keldi!',sarlavha:'Yangi yil tabriknomasi',rasm:'Bezatilgan yangi yil archasi',xat:'Tilak qog‘ozi',zang:'Qo‘ng‘iroqchalarni tebratish',musiqa:'Musiqa'},
+ru:{och:'Нажмите, чтобы открыть',ochA:'Открыть поздравление',archa:'С Новым годом!',bosh:'Поздравляю с\u00a0Новым годом!',tilak:'Пусть 2027 год принесёт в ваш дом мир и достаток. Пусть всё начатое получится, а близкие всегда будут рядом.',hurmat:'С уважением,',ism:'Абдусатторов Шохжахон',kun1:'1 января 2027 года',kun:n=>n+' дн. ',qoldi:v=>'Осталось '+v,keldi:'Новый год наступил!',sarlavha:'Новогоднее поздравление',rasm:'Наряженная новогодняя ёлка',xat:'Поздравление',zang:'Качнуть бубенцы',musiqa:'Музыка'},
+en:{och:'Tap to open',ochA:'Open the greeting',archa:'Happy New Year!',bosh:'Wishing you a happy New Year!',tilak:'May 2027 bring peace to your home and plenty to your table. May everything you have started work out, and may the people you love always be near.',hurmat:'Warm regards,',ism:'Abdusattorov Shohjahon',kun1:'January 1, 2027',kun:n=>n+'d ',qoldi:v=>v+' to go',keldi:'The New Year is here!',sarlavha:'New Year greeting',rasm:'Decorated New Year tree',xat:'Greeting letter',zang:'Swing the bells',musiqa:'Music'}};
 let soz=MATN.uz,tayyor=false;
 function tilla(t){
   if(!MATN[t])t='uz';soz=MATN[t];document.documentElement.lang=t;document.title=soz.sarlavha;
@@ -444,29 +434,19 @@ function sana(){
 }
 let ochiq=false;sana();setInterval(sana,1000);
 
-/* ---------- Musiqa: Auld Lang Syne (shotland xalq kuyi), shu sayt uchun yaratilgan ijro ---------- */
-const kuy=new Audio('kuy.mp3');kuy.loop=true;kuy.preload='auto';kuy.volume=.8;
-let chaladi=false;
-const belgi=()=>{chaladi=!kuy.paused;$('musiqa').setAttribute('aria-pressed',chaladi)};
-kuy.addEventListener('play',belgi);kuy.addEventListener('pause',belgi);
-function musiqa(yoq){if(yoq)kuy.play().catch(belgi);else kuy.pause()}
+/* ---------- Musiqa: ABBA - Happy New Year, rasmiy YouTube klipi. Konvert bosilganda boshlanadi ---------- */
+let yt=null,ytTayyor=false,kutmoqda=false,chaladi=false;
+window.onYouTubeIframeAPIReady=()=>{
+  yt=new YT.Player('yt',{width:200,height:113,videoId:'3Uo0JAUWijM',host:'https://www.youtube-nocookie.com',
+    playerVars:{start:3,playsinline:1,rel:0,loop:1,playlist:'3Uo0JAUWijM',origin:location.origin}, // klip boshida 3 soniya jimlik bor
+    events:{onReady(){ytTayyor=true;const f=yt.getIframe();f.title='ABBA – Happy New Year';if(kutmoqda)yt.playVideo()},
+      onStateChange(e){if(e.data===3)return;chaladi=e.data===1;$('musiqa').setAttribute('aria-pressed',chaladi)}}});
+};
+{const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';document.head.append(j)}
+function musiqa(yoq){kutmoqda=yoq;if(ytTayyor)yoq?yt.playVideo():yt.pauseVideo()}
 $('musiqa').addEventListener('click',()=>musiqa(!chaladi));
-// ABBA bosilganda fondagi kuy to'xtaydi, yopilganda (chalinayotgan bo'lsa) davom etadi
-let qaytar=false;
-$('abba').addEventListener('click',()=>{
-  qaytar=chaladi;musiqa(false);
-  $('ekran').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/3Uo0JAUWijM?autoplay=1&playsinline=1&rel=0" title="ABBA – Happy New Year" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-  $('klip').showModal();
-});
-$('yop').addEventListener('click',()=>$('klip').close());
-$('klip').addEventListener('click',e=>{if(e.target===$('klip'))$('klip').close()});
-$('klip').addEventListener('close',()=>{$('ekran').innerHTML='';if(qaytar)musiqa(true)});
-let ja=null;
-function jiring(){
-  const z=$('zang');z.classList.remove('jiring');void z.offsetWidth;z.classList.add('jiring');
-  try{ja=ja||new (window.AudioContext||webkitAudioContext)();
-    for(let i=0;i<9;i++){const t=ja.currentTime+i*.12;for(const f of [2350,3120,4180]){const o=ja.createOscillator(),g=ja.createGain();o.frequency.value=f*(1+Math.random()*.02);o.connect(g).connect(ja.destination);g.gain.setValueAtTime(.02,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.32)}}}catch{}
-}
+// Qo'ng'iroqchalar faqat ovozsiz tebranadi
+function jiring(){const z=$('zang');z.classList.remove('jiring');void z.offsetWidth;z.classList.add('jiring')}
 $('zang').addEventListener('click',jiring);
 
 /* ---------- Ketma-ketlik: konvert, archa, tilak qog'ozi ---------- */
