@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<title>Yangi yil taklifnomasi</title>
+<title>Yangi yil tabriknomasi</title>
 <meta name="claude:search" content="O'zbekcha yangi yil tabrigi. Bordo qog'ozli, mum muhrli konvert bosilganda to'rt tomonga ochiladi, chiroqlari yonadigan realistik archa va Happy New Year yozuvi chiqadi. 5 soniyadan keyin oltin hoshiyali, baxmal lentali tilak qog'ozi keladi. New Year greeting card, animated envelope, e-card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" as="image" href="archa.webp">
@@ -93,6 +93,18 @@ html:lang(ru) #guruh h1{font-size:clamp(40px,10.6vw,72px)}
 #soz .imzo{padding-top:calc(18px*var(--k,1))}
 .imzo span{display:block;font:calc(var(--kw)*.074*var(--k,1))/1.08 var(--xat);color:var(--zar);padding-top:4px}
 #sanoq{font-variant-numeric:tabular-nums}
+#abba{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:4px;padding:0 6px;border:0;background:none;color:#8a1526;font-size:calc(18px*var(--k,1));white-space:nowrap}
+#abba svg{width:.72em;height:.72em;flex:none}
+#abba span{border-bottom:1px solid #8a152666}
+#abba:hover span{border-color:currentColor}
+/* ABBA klipi: YouTube'dagi rasmiy pleyer */
+#klip{width:min(94vw,760px);max-width:none;padding:0;border:0;background:none;color:var(--matn);text-align:center;overflow:visible}
+#klip::backdrop{background:#1d0408e0}
+#klip[open]{animation:kel .7s cubic-bezier(.16,.8,.24,1)}
+@keyframes kel{from{opacity:0;transform:translateY(18px)}}
+#ekran{aspect-ratio:16/9;min-height:200px;width:100%;background:#000;box-shadow:0 0 0 1px #d7947f66,0 18px 50px #000a}
+#ekran iframe{width:100%;height:100%;border:0;display:block}
+#yop{min-height:48px;margin-top:12px;padding:0 24px;border:1px solid #d7947f99;border-radius:24px;background:#2a060c;color:var(--gul);font-size:19px}
 /* Plastinka: yaltirash joyida turadi, faqat o'rtasidagi yorliq aylanadi */
 #musiqa{position:fixed;left:50vw;bottom:30px;width:var(--pl);height:var(--pl);margin-left:calc(var(--pl)/-2);padding:0;border:0;border-radius:50%;z-index:4;opacity:0;-webkit-tap-highlight-color:transparent;
 background:conic-gradient(from 18deg,#fff0 0 5%,#ffe9c23d 11%,#fff0 18% 50%,#ffe9c233 60%,#fff0 68%),repeating-radial-gradient(circle,#0c0b0b 0 1px,#232020 1.6px 2.2px);box-shadow:0 0 0 1px #000,0 5px 12px #0008,inset 0 0 0 1.5px #3a3535;
@@ -119,7 +131,7 @@ transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.5,0,.15,1),scale .3s}
 </head>
 <body class="yopiq">
 
-<button id="muqova" type="button" aria-label="Taklifnomani ochish">
+<button id="muqova" type="button" aria-label="Tabriknomani ochish">
   <canvas class="qop c"></canvas><canvas class="qop o"></canvas><canvas class="qop p"></canvas><canvas class="qop t"></canvas>
   <span id="jilo"></span>
   <canvas id="muhr" width="440" height="440"></canvas>
@@ -152,13 +164,18 @@ transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.5,0,.15,1),scale .3s}
         <p data-m="tilak">Kirib kelayotgan 2027-yil xonadoningizga tinchlik, dasturxoningizga baraka olib kelsin. Boshlagan ishlaringiz oxiriga yetsin, yaqinlaringiz doim yoningizda bo‘lsin.</p>
         <p class="imzo"><b data-m="hurmat">Hurmat bilan,</b><span data-m="ism">Abdusattorov Shohjahon</span></p>
         <div class="bezak"><svg viewBox="-10 -10 20 20" aria-hidden="true"></svg></div>
-        <p data-m="kun1">1-yanvar, 2027</p>
+        <p data-m="kun1">2027-yil 1-yanvar</p>
         <p id="sanoq"></p>
+        <button id="abba" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17z" fill="currentColor"/></svg><span lang="en">ABBA – Happy New Year</span></button>
       </div>
     </article>
   </section>
   <button id="musiqa" type="button" aria-pressed="false" aria-label="Musiqa"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="20" fill="#e6cfa3"/><circle r="18.6" fill="none" stroke="#a87b32" stroke-width=".7"/><g class="yozuv" stroke="#8a6220" stroke-width="1.3" stroke-linecap="round"><path d="M-8-10H8M-5-6.6H5M-10 8H-3M-10 11H-5M4 8H10"/></g><circle class="yozuv" r="2" fill="#1a1414"/><path class="toxta" d="M-5-8.5 9 0-5 8.5z" fill="#5c1019"/></svg></button>
 </main>
+<dialog id="klip" aria-label="ABBA – Happy New Year">
+  <div id="ekran"></div>
+  <button id="yop" type="button" data-m="yop">Yopish</button>
+</dialog>
 <canvas id="chang" aria-hidden="true"></canvas>
 
 <script>
@@ -400,9 +417,9 @@ urug=7;lentaChiz();shoxChiz();zangChiz();lentaChizish=()=>{urug=7;lentaChiz()};
 
 /* ---------- Tillar: havola oxiriga #ru yoki #en qo'shilsa, tabrik o'sha tilda ochiladi ---------- */
 const MATN={
-uz:{och:'Ochish uchun bosing',ochA:'Taklifnomani ochish',archa:'Happy New Year!',bosh:'Yangi yilingiz muborak bo‘lsin!',tilak:'Kirib kelayotgan 2027-yil xonadoningizga tinchlik, dasturxoningizga baraka olib kelsin. Boshlagan ishlaringiz oxiriga yetsin, yaqinlaringiz doim yoningizda bo‘lsin.',hurmat:'Hurmat bilan,',ism:'Abdusattorov Shohjahon',kun1:'1-yanvar, 2027',kun:n=>n+' kun ',qoldi:v=>v+' qoldi',keldi:'Yangi yil kirib keldi',sarlavha:'Yangi yil taklifnomasi',rasm:'Bezatilgan yangi yil archasi',xat:'Tilak qog‘ozi',zang:'Qo‘ng‘iroqchalarni jiringlatish',musiqa:'Musiqa'},
-ru:{och:'Нажмите, чтобы открыть',ochA:'Открыть приглашение',archa:'С Новым годом!',bosh:'Поздравляю с\u00a0Новым годом!',tilak:'Пусть 2027 год принесёт в ваш дом мир и достаток. Пусть всё начатое получится, а близкие всегда будут рядом.',hurmat:'С уважением,',ism:'Абдусатторов Шохжахон',kun1:'1 января 2027',kun:n=>n+' дн. ',qoldi:v=>'Осталось '+v,keldi:'Новый год наступил',sarlavha:'Новогоднее поздравление',rasm:'Наряженная новогодняя ёлка',xat:'Поздравление',zang:'Позвенеть бубенцами',musiqa:'Музыка'},
-en:{och:'Tap to open',ochA:'Open the invitation',archa:'Happy New Year!',bosh:'Wishing you a happy New Year!',tilak:'May 2027 bring peace to your home and plenty to your table. May everything you have started work out, and may the people you love always be near.',hurmat:'With respect,',ism:'Abdusattorov Shohjahon',kun1:'January 1, 2027',kun:n=>n+'d ',qoldi:v=>v+' to go',keldi:'The New Year is here',sarlavha:'New Year greeting',rasm:'Decorated New Year tree',xat:'Greeting letter',zang:'Ring the bells',musiqa:'Music'}};
+uz:{och:'Ochish uchun bosing',ochA:'Tabriknomani ochish',archa:'Happy New Year!',bosh:'Yangi yilingiz muborak bo‘lsin!',tilak:'Kirib kelayotgan 2027-yil xonadoningizga tinchlik, dasturxoningizga baraka olib kelsin. Boshlagan ishlaringiz oxiriga yetsin, yaqinlaringiz doim yoningizda bo‘lsin.',hurmat:'Hurmat bilan,',ism:'Abdusattorov Shohjahon',kun1:'2027-yil 1-yanvar',kun:n=>n+' kun ',qoldi:v=>v+' qoldi',keldi:'Yangi yil kirib keldi!',sarlavha:'Yangi yil tabriknomasi',rasm:'Bezatilgan yangi yil archasi',xat:'Tilak qog‘ozi',zang:'Qo‘ng‘iroqchalarni jiringlatish',musiqa:'Musiqa',yop:'Yopish'},
+ru:{och:'Нажмите, чтобы открыть',ochA:'Открыть поздравление',archa:'С Новым годом!',bosh:'Поздравляю с\u00a0Новым годом!',tilak:'Пусть 2027 год принесёт в ваш дом мир и достаток. Пусть всё начатое получится, а близкие всегда будут рядом.',hurmat:'С уважением,',ism:'Абдусатторов Шохжахон',kun1:'1 января 2027 года',kun:n=>n+' дн. ',qoldi:v=>'Осталось '+v,keldi:'Новый год наступил!',sarlavha:'Новогоднее поздравление',rasm:'Наряженная новогодняя ёлка',xat:'Поздравление',zang:'Позвенеть бубенцами',musiqa:'Музыка',yop:'Закрыть'},
+en:{och:'Tap to open',ochA:'Open the greeting',archa:'Happy New Year!',bosh:'Wishing you a happy New Year!',tilak:'May 2027 bring peace to your home and plenty to your table. May everything you have started work out, and may the people you love always be near.',hurmat:'Warm regards,',ism:'Abdusattorov Shohjahon',kun1:'January 1, 2027',kun:n=>n+'d ',qoldi:v=>v+' to go',keldi:'The New Year is here!',sarlavha:'New Year greeting',rasm:'Decorated New Year tree',xat:'Greeting letter',zang:'Ring the bells',musiqa:'Music',yop:'Close'}};
 let soz=MATN.uz,tayyor=false;
 function tilla(t){
   if(!MATN[t])t='uz';soz=MATN[t];document.documentElement.lang=t;document.title=soz.sarlavha;
@@ -432,6 +449,16 @@ const belgi=()=>{chaladi=!kuy.paused;$('musiqa').setAttribute('aria-pressed',cha
 kuy.addEventListener('play',belgi);kuy.addEventListener('pause',belgi);
 function musiqa(yoq){if(yoq)kuy.play().catch(belgi);else kuy.pause()}
 $('musiqa').addEventListener('click',()=>musiqa(!chaladi));
+// ABBA bosilganda fondagi kuy to'xtaydi, yopilganda (chalinayotgan bo'lsa) davom etadi
+let qaytar=false;
+$('abba').addEventListener('click',()=>{
+  qaytar=chaladi;musiqa(false);
+  $('ekran').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/3Uo0JAUWijM?autoplay=1&playsinline=1&rel=0" title="ABBA – Happy New Year" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+  $('klip').showModal();
+});
+$('yop').addEventListener('click',()=>$('klip').close());
+$('klip').addEventListener('click',e=>{if(e.target===$('klip'))$('klip').close()});
+$('klip').addEventListener('close',()=>{$('ekran').innerHTML='';if(qaytar)musiqa(true)});
 let ja=null;
 function jiring(){
   const z=$('zang');z.classList.remove('jiring');void z.offsetWidth;z.classList.add('jiring');
