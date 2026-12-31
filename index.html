@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Yangi yil tabriknomasi</title>
-<meta name="claude:search" content="O'zbekcha yangi yil tabrigi. Bordo qog'ozli, mum muhrli konvert bosilganda to'rt tomonga ochiladi, chiroqlari yonadigan realistik archa va Happy New Year yozuvi chiqadi. 5 soniyadan keyin oltin hoshiyali, baxmal lentali tilak qog'ozi keladi. New Year greeting card, animated envelope, e-card.">
+<meta name="claude:search" content="O'zbekcha yangi yil tabrigi. Bordo qog'ozli, mum muhrli konvert bosilganda to'rt tomonga ochiladi, chiroqlari yonadigan realistik archa va Yangi yilingiz bilan yozuvi chiqadi. 5 soniyadan keyin oltin hoshiyali, baxmal lentali tilak qog'ozi keladi. New Year greeting card, animated envelope, e-card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" as="image" href="archa.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Marck+Script&family=Pinyon+Script&display=swap">
@@ -41,6 +41,7 @@ button{font:inherit;cursor:pointer}
 .yopiq #til{display:flex}.ochilmoqda #til{opacity:0;pointer-events:none}
 #til button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--matn);font-size:19px;text-shadow:0 1px 2px #000,0 0 10px #2a060c,0 0 16px #2a060c}
 #til [aria-pressed=true]{color:#ffd9c4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+html:lang(uz) #guruh h1{font-size:clamp(32px,9.8vw,72px)}
 /* Pinyon Script'da kirill harflari yo'q */
 html:lang(ru){--xat:"Marck Script",cursive}
 html:lang(ru) #karta h2{font-size:calc(var(--kw)*.092*var(--k,1))}
@@ -121,6 +122,7 @@ transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.5,0,.15,1),scale .3s}
 /* Keng ekranda archa va qog'oz yonma-yon turadi */
 @media(min-width:1000px){
   #guruh h1{font-size:min(5.4vw,84px)}
+  html:lang(uz) #guruh h1{font-size:min(4.8vw,72px)}
   .keldi #guruh,.keldi #musiqa{transform:translateX(-25vw)}
   :root{--kw:min(48vw,560px,max(340px,78svh))}
   #karta{margin-right:5vw}
@@ -149,7 +151,7 @@ transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.5,0,.15,1),scale .3s}
     <canvas id="zamin" aria-hidden="true"></canvas>
     <div id="guruh">
       <div id="archa"><img src="archa.webp" alt="Bezatilgan yangi yil archasi" width="900" height="1465"><canvas aria-hidden="true"></canvas></div>
-      <h1><span class="mis" data-m="archa">Happy New Year!</span></h1>
+      <h1><span class="mis" data-m="archa">Yangi yilingiz bilan!</span></h1>
     </div>
   </section>
 
@@ -417,7 +419,7 @@ urug=7;lentaChiz();shoxChiz();zangChiz();lentaChizish=()=>{urug=7;lentaChiz()};
 
 /* ---------- Tillar: havola oxiriga #ru yoki #en qo'shilsa, tabrik o'sha tilda ochiladi ---------- */
 const MATN={
-uz:{och:'Ochish uchun bosing',ochA:'Tabriknomani ochish',archa:'Happy New Year!',bosh:'Yangi yilingiz muborak bo‘lsin!',tilak:'Kirib kelayotgan 2027-yil xonadoningizga tinchlik, dasturxoningizga baraka olib kelsin. Boshlagan ishlaringiz oxiriga yetsin, yaqinlaringiz doim yoningizda bo‘lsin.',hurmat:'Hurmat bilan,',ism:'Abdusattorov Shohjahon',kun1:'2027-yil 1-yanvar',kun:n=>n+' kun ',qoldi:v=>v+' qoldi',keldi:'Yangi yil kirib keldi!',sarlavha:'Yangi yil tabriknomasi',rasm:'Bezatilgan yangi yil archasi',xat:'Tilak qog‘ozi',zang:'Qo‘ng‘iroqchalarni jiringlatish',musiqa:'Musiqa',yop:'Yopish'},
+uz:{och:'Ochish uchun bosing',ochA:'Tabriknomani ochish',archa:'Yangi yilingiz bilan!',bosh:'Yangi yilingiz muborak bo‘lsin!',tilak:'Kirib kelayotgan 2027-yil xonadoningizga tinchlik, dasturxoningizga baraka olib kelsin. Boshlagan ishlaringiz oxiriga yetsin, yaqinlaringiz doim yoningizda bo‘lsin.',hurmat:'Hurmat bilan,',ism:'Abdusattorov Shohjahon',kun1:'2027-yil 1-yanvar',kun:n=>n+' kun ',qoldi:v=>v+' qoldi',keldi:'Yangi yil kirib keldi!',sarlavha:'Yangi yil tabriknomasi',rasm:'Bezatilgan yangi yil archasi',xat:'Tilak qog‘ozi',zang:'Qo‘ng‘iroqchalarni jiringlatish',musiqa:'Musiqa',yop:'Yopish'},
 ru:{och:'Нажмите, чтобы открыть',ochA:'Открыть поздравление',archa:'С Новым годом!',bosh:'Поздравляю с\u00a0Новым годом!',tilak:'Пусть 2027 год принесёт в ваш дом мир и достаток. Пусть всё начатое получится, а близкие всегда будут рядом.',hurmat:'С уважением,',ism:'Абдусатторов Шохжахон',kun1:'1 января 2027 года',kun:n=>n+' дн. ',qoldi:v=>'Осталось '+v,keldi:'Новый год наступил!',sarlavha:'Новогоднее поздравление',rasm:'Наряженная новогодняя ёлка',xat:'Поздравление',zang:'Позвенеть бубенцами',musiqa:'Музыка',yop:'Закрыть'},
 en:{och:'Tap to open',ochA:'Open the greeting',archa:'Happy New Year!',bosh:'Wishing you a happy New Year!',tilak:'May 2027 bring peace to your home and plenty to your table. May everything you have started work out, and may the people you love always be near.',hurmat:'Warm regards,',ism:'Abdusattorov Shohjahon',kun1:'January 1, 2027',kun:n=>n+'d ',qoldi:v=>v+' to go',keldi:'The New Year is here!',sarlavha:'New Year greeting',rasm:'Decorated New Year tree',xat:'Greeting letter',zang:'Ring the bells',musiqa:'Music',yop:'Close'}};
 let soz=MATN.uz,tayyor=false;
